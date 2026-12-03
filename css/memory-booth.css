@@ -171,3 +171,32 @@
     transform: scale(0.97);
 }
 
+/* =================================
+   MEMORY BOOTH - MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    /* Susun kedua panel secara vertikal */
+    .memory-booth__gallery {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    /* Sesuaikan ruang di dalam panel */
+    .memory-panel {
+        padding: 1.25rem;
+    }
+
+    /* Sesuaikan ukuran judul panel */
+    .memory-panel__header h3 {
+        font-size: clamp(1.7rem, 7vw, 2rem);
+    }
+
+    /* Tetap tampilkan dua foto dalam satu baris */
+    .memory-panel__photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+}
