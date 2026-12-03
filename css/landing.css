@@ -1,0 +1,114 @@
+
+.landing {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(232, 197, 194, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(156, 89, 104, 0.10),
+            transparent 35%
+        ),
+        var(--color-background);
+}
+
+.landing__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+
+    padding-block: var(--space-xl);
+    animation: landingReveal 1.2s ease both;
+}
+
+.landing__eyebrow {
+    font-size: var(--text-xs);
+    letter-spacing: 0.3em;
+    color: var(--color-accent);
+}
+
+.landing__title {
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 500;
+    line-height: 0.95;
+    color: var(--color-dark);
+}
+
+.landing__title span {
+    display: block;
+    font-style: italic;
+    color: var(--color-accent);
+}
+
+.landing__description {
+    max-width: 420px;
+    font-size: var(--text-sm);
+    line-height: 1.9;
+    color: var(--color-dark);
+    opacity: 0.75;
+}
+
+.landing__button {
+    margin-top: var(--space-sm);
+}
+
+.landing__footer {
+    margin-top: var(--space-xl);
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--color-accent);
+}
+
+.landing__decoration {
+    position: absolute;
+    z-index: -1;
+    color: var(--color-primary);
+    pointer-events: none;
+    user-select: none;
+}
+
+.landing__decoration--top {
+    top: 8%;
+    right: 10%;
+    font-size: clamp(4rem, 10vw, 9rem);
+    animation: float 6s ease-in-out infinite;
+}
+
+.landing__decoration--bottom {
+    bottom: 8%;
+    left: 10%;
+    font-size: clamp(3rem, 8vw, 7rem);
+    animation: float 7s ease-in-out infinite reverse;
+}
+
+@media (max-width: 600px) {
+    .landing__content {
+        padding-inline: var(--space-sm);
+    }
+
+    .landing__eyebrow {
+        letter-spacing: 0.2em;
+        font-size: 0.65rem;
+    }
+
+    .landing__decoration--top {
+        right: 3%;
+        top: 5%;
+    }
+
+    .landing__decoration--bottom {
+        left: 4%;
+        bottom: 5%;
+    }
+}

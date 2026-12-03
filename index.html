@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<main id="app">
+
+    <!-- LANDING SECTION -->
+    <section class="landing section" id="landing">
+
+        <div class="landing__decoration landing__decoration--top">
+            ✿
+        </div>
+
+        <div class="landing__decoration landing__decoration--bottom">
+            ✧
+        </div>
+
+        <div class="landing__content container">
+
+            <span class="landing__eyebrow">
+                A LITTLE WORLD MADE FOR YOU
+            </span>
+
+            <div class="divider"></div>
+
+            <h1 class="landing__title">
+                A Special Day
+                <span>For Someone Special</span>
+            </h1>
+
+            <p class="landing__description">
+                Ada sesuatu yang ingin aku tunjukkan
+                kepadamu hari ini.
+            </p>
+
+            <button
+                class="btn btn-primary landing__button"
+                id="open-surprise"
+                type="button"
+            >
+                Open Your Surprise
+                <span aria-hidden="true">♡</span>
+            </button>
+
+            <span class="landing__footer">
+                MADE WITH LOVE
+            </span>
+
+        </div>
+
+    </section>
+
+<section class="envelope-scene section" id="envelope" hidden>
+    <div class="envelope-scene__content container">
+        <span class="envelope-scene__eyebrow">
+            A LITTLE SOMETHING FOR YOU
+        </span>
+
+        <h2 class="heading-secondary">
+            A Letter From My Heart
+        </h2>
+
+        <p class="envelope-scene__instruction">
+            Tap the little seal to open your letter.
+        </p>
+
+        <div class="envelope-wrapper">
+            <div class="envelope" id="envelope-object">
+
+        <div class="envelope__letter" id="letter">
+        <div
+        class="envelope__letter-content"
+        id="letter-content"
+        >
+       <div class="letter-book" id="letter-book">
+
+    <!-- Halaman surat akan dibuat oleh JavaScript -->
+    <div class="letter-book__pages" id="letter-pages"></div>
+
+    <!-- Navigasi halaman -->
+    <div class="letter-navigation">
+
+        <button
+            id="prev-page"
+            class="btn btn-outline"
+            type="button"
+            disabled
+        >
+            Previous
+        </button>
+
+        <span id="page-indicator">01 / 01</span>
+
+        <button
+            id="next-page"
+            class="btn btn-primary"
+            type="button"
+            disabled
+        >
+            Next Page
+        </button>
+
+    </div>
+
+</div>
+        </div>
+    </div>
+
+                <div class="envelope__back"></div>
+                <div class="envelope__front"></div>
+
+                <div class="envelope__flap" id="envelope-flap"></div>
+
+                <button
+                    class="envelope__seal"
+                    id="envelope-seal"
+                    type="button"
+                    aria-label="Buka surat"
+                >
+                    ♡
+                </button>
+                
+        </div>
+        </div>
+
+<!-- MUSIC PLAYER -->
+<div class="music-player" id="music-player" hidden>
+
+    <!-- Header -->
+    <div class="music-player__header">
+        <span class="music-player__label">
+            <span class="music-player__icon">♫</span>
+            MUSIC PLAYER
+        </span>
+
+        <span class="music-player__heart">♡</span>
+    </div>
+
+    <!-- Song Information -->
+    <div class="music-player__info">
+        <h3 class="music-player__title">
+            Dunia Yang Nanti
+        </h3>
+
+        <p class="music-player__artist">
+            Raim Laode
+        </p>
+    </div>
+
+    <!-- Progress -->
+    <div class="music-player__progress">
+
+        <input
+            type="range"
+            id="music-progress"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Music progress"
+        >
+
+        <div class="music-player__time">
+            <span id="music-current-time">0:00</span>
+            <span id="music-duration">0:00</span>
+        </div>
+
+    </div>
+
+    <!-- Controls -->
+    <div class="music-player__controls">
+
+        <button
+            type="button"
+            id="music-toggle"
+            aria-label="Play music"
+        >
+            ▶
+        </button>
+
+    </div>
+
+    <!-- Audio -->
+    <audio
+        id="background-audio"
+        src="assets/music/music.mp3"
+        preload="metadata"
+        loop
+    ></audio>
+
+    <p class="music-player__footer">
+        A little melody for you ♡
+    </p>
+
+</div>
+
+
+        <p class="envelope-scene__footer">
+            SEALED WITH LOVE
+        </p>
+    </div>
+</section>
+
+<!-- MEMORY BOOTH SECTION -->
+<section class="memory-booth section" id="memory-booth" hidden>
+
+    <div class="memory-booth__container container">
+
+        <!-- Header -->
+        <header class="memory-booth__header">
+
+            <span class="memory-booth__eyebrow">
+                A COLLECTION OF LITTLE MOMENTS
+            </span>
+
+            <h2 class="memory-booth__title">
+                The Memory Booth
+            </h2>
+
+            <p class="memory-booth__description">
+                Every picture holds a little piece of our story.
+            </p>
+
+        </header>
+
+        <!-- Photobooth Panels -->
+        <div class="memory-booth__gallery">
+
+            <!-- Panel 1 -->
+            <article class="memory-panel">
+
+                <header class="memory-panel__header">
+                    <span class="memory-panel__stars">★★★</span>
+
+                    <h3>Our Moments</h3>
+
+                    <div class="memory-panel__details">
+                        <span>BOOTH 01</span>
+                        <span>FOUR LITTLE MOMENTS</span>
+                    </div>
+                </header>
+
+                <!-- Foto akan dibuat oleh JavaScript -->
+                <div
+                    class="memory-panel__photos"
+                    id="gallery-panel-one"
+                ></div>
+
+                <footer class="memory-panel__footer">
+                    SAVE THE BEST MOMENT ♡
+                </footer>
+
+            </article>
+
+            <!-- Panel 2 -->
+            <article class="memory-panel">
+
+                <header class="memory-panel__header">
+                    <span class="memory-panel__stars">★★★</span>
+
+                    <h3>Little Memories</h3>
+
+                    <div class="memory-panel__details">
+                        <span>BOOTH 02</span>
+                        <span>FOUR LITTLE MOMENTS</span>
+                    </div>
+                </header>
+
+                <!-- Foto akan dibuat oleh JavaScript -->
+                <div
+                    class="memory-panel__photos"
+                    id="gallery-panel-two"
+                ></div>
+
+                <footer class="memory-panel__footer">
+                    A MOMENT TO REMEMBER ♡
+                </footer>
+
+            </article>
+
+        </div>
+
+        <!-- Closing -->
+        <footer class="memory-booth__footer">
+            A LITTLE WORLD MADE FOR YOU
+        </footer>
+
+    </div>
+
+</section>
+
+<!-- A LITTLE NOTE SECTION -->
+<section class="note-section section" id="note-section" hidden>
+
+    <div class="note-section__container container">
+
+        <span class="note-section__eyebrow">
+            ONE LAST LITTLE THING
+        </span>
+
+        <h2 class="note-section__title">
+            A Little Note for You
+        </h2>
+
+        <p class="note-section__description">
+            Before you go, leave me a little message...
+        </p>
+
+        <button
+            type="button"
+            class="note-section__button"
+            id="open-note"
+        >
+            Leave a Little Note ♡
+        </button>
+
+        <div class="note-form" id="note-form" hidden>
+
+            <label for="note-message">
+                Your little message
+            </label>
+
+            <textarea
+                id="note-message"
+                placeholder="Write something you'd like to tell me..."
+                rows="5"
+                maxlength="1000"
+            >form: to:</textarea>
+
+            <button
+                type="button"
+                class="note-form__send"
+                id="send-note"
+            >
+                Send via WhatsApp ♡
+            </button>
+
+        </div>
+
+        <span class="note-section__footer">
+            WITH LOVE, ALWAYS ♡
+        </span>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script type="module" src="./js/main.js"></script>
+
+    <!-- <script src="script.js"></script> -->
+</body>
+</html>

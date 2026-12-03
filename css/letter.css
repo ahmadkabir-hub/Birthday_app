@@ -1,0 +1,189 @@
+/* Letter book container */
+.letter-book {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1200px;
+}
+
+.letter-book__pages {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* Individual pages */
+.letter-page {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 1.5rem 1.25rem 1rem;
+
+    background: #fffdf9;
+    border: 1px solid rgba(156, 89, 104, .15);
+    border-radius: 4px;
+
+    box-shadow: 0 4px 12px rgba(87, 59, 66, .08);
+
+    text-align: center;
+
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+/* Page numbering */
+.letter-page__number {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+
+    font-family: var(--font-heading);
+    font-size: .85rem;
+    color: var(--color-accent);
+}
+
+/* Small heading */
+.letter-page__eyebrow {
+    margin-top: 1rem;
+    margin-bottom: .5rem;
+
+    font-size: .55rem;
+    letter-spacing: .12em;
+    color: var(--color-accent);
+}
+
+/* Page title */
+.letter-page h3 {
+    margin-bottom: .75rem;
+
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--color-dark);
+}
+
+/* Page content */
+.letter-page p {
+    width: 100%;
+    max-width: 230px;
+
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--color-dark);
+}
+
+/* Decorative element */
+.letter-page__decoration {
+    margin-top: auto;
+    padding-top: .5rem;
+
+    font-size: 1.25rem;
+    color: var(--color-accent);
+}
+
+.letter-navigation {
+    position: absolute;
+    top: calc(100% + 1.5rem);
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+#page-indicator {
+    font-size: var(--text-xs);
+    letter-spacing: .1em;
+    color: var(--color-accent);
+    white-space: nowrap;
+}
+
+.letter-navigation button {
+    padding: .65rem 1rem;
+    font-size: .7rem;
+}
+
+.letter-navigation button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* =================================
+   RESPONSIVE LETTER BOOK
+================================= */
+
+.letter-book {
+    width: 100%;
+    height: 100%;
+}
+
+.letter-book__pages {
+    width: 100%;
+    height: 100%;
+}
+
+.letter-page {
+    padding: 2.5rem 2rem 2rem;
+}
+
+.letter-page__eyebrow {
+    font-size: .65rem;
+    letter-spacing: .18em;
+}
+
+.letter-page h3 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.letter-page p {
+    max-width: 390px;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.8;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .envelope.is-reading .envelope__letter {
+        width: 90vw;
+        height: min(460px, 58svh);
+        padding: .85rem;
+    }
+
+    .envelope-scene.is-reading .envelope-wrapper {
+        height: min(460px, 58svh);
+    }
+
+    .letter-page {
+        padding: 2rem 1.25rem 1.25rem;
+    }
+
+    .letter-page h3 {
+        font-size: 1.8rem;
+    }
+
+    .letter-page p {
+        max-width: 100%;
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+}
+
+.envelope.is-reading .letter-navigation {
+    visibility: visible;
+    opacity: 1;
+}

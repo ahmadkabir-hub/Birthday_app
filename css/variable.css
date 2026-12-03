@@ -1,0 +1,41 @@
+
+:root {
+    /* COLOR PALETTE */
+    --color-primary: #E8C5C2;
+    --color-secondary: #F8E9E7;
+    --color-background: #FFF8EF;
+    --color-accent: #9C5968;
+    --color-dark: #573B42;
+
+    /* TYPOGRAPHY */
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Poppins', sans-serif;
+
+    /* FONT SIZE */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.75rem;
+    --text-2xl: 2.5rem;
+    --text-3xl: 3.5rem;
+
+    /* SPACING */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+    --space-2xl: 6rem;
+
+    /* BORDER RADIUS */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 999px;
+
+    /* TRANSITIONS */
+    --transition-fast: 200ms ease;
+    --transition-normal: 400ms ease;
+    --transition-smooth: 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}

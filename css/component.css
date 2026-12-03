@@ -1,0 +1,284 @@
+
+/* =================================
+   BUTTON COMPONENTS
+================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    padding: 0.9rem 2rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+
+    font-size: var(--text-sm);
+    font-weight: 500;
+
+    transition:
+        background var(--transition-normal),
+        color var(--transition-normal),
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.btn-primary {
+    background: var(--color-accent);
+    color: var(--color-background);
+}
+
+.btn-primary:hover {
+    background: var(--color-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(87, 59, 66, 0.15);
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.btn-outline:hover {
+    background: var(--color-accent);
+    color: white;
+}
+
+
+/* =================================
+   LAYOUT COMPONENTS
+================================= */
+
+.container {
+    width: min(100% - 3rem, 1200px);
+    margin-inline: auto;
+}
+
+.section {
+    position: relative;
+    padding-block: var(--space-2xl);
+}
+
+
+/* =================================
+   TYPOGRAPHY COMPONENTS
+================================= */
+
+.heading-primary {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--color-dark);
+}
+
+.heading-secondary {
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.text-muted {
+    color: var(--color-accent);
+    opacity: 0.8;
+}
+
+
+/* =================================
+   DECORATIVE COMPONENTS
+================================= */
+
+.divider {
+    width: 80px;
+    height: 1px;
+    background: var(--color-accent);
+    opacity: 0.5;
+    margin-block: var(--space-md);
+}
+
+
+/* =================================
+   ROMANTIC MUSIC PLAYER
+================================= */
+
+.music-player {
+    width: min(100%, 360px);
+    margin: 1.5rem auto;
+
+    padding: 1.5rem;
+
+    background: linear-gradient(
+        145deg,
+        rgba(91, 58, 83, 0.96),
+        rgba(48, 35, 51, 0.98)
+    );
+
+    border: 1px solid rgba(231, 201, 226, 0.2);
+    border-radius: 22px;
+
+    box-shadow:
+        0 12px 35px rgba(35, 20, 38, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    color: #F5EAF2;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.music-player:not([hidden]):hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 16px 40px rgba(35, 20, 38, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Header */
+
+.music-player__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 1.5rem;
+}
+
+.music-player__label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+
+    color: #DCC1D8;
+}
+
+.music-player__icon {
+    font-size: 1.1rem;
+}
+
+.music-player__heart {
+    font-size: 1.3rem;
+    color: #E5B5D0;
+}
+
+/* Song Information */
+
+.music-player__info {
+    margin-bottom: 1.4rem;
+}
+
+.music-player__title {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    font-weight: 500;
+
+    color: #FFF5FC;
+}
+
+.music-player__artist {
+    margin: 0.35rem 0 0;
+
+    font-size: 0.85rem;
+    color: #C9B3C8;
+}
+
+/* Progress */
+
+.music-player__progress {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.music-player__progress input {
+    width: 100%;
+    height: 4px;
+
+    accent-color: #E4B9D5;
+    cursor: pointer;
+}
+
+.music-player__time {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 0.7rem;
+    color: #C9B3C8;
+}
+
+/* Controls */
+
+.music-player__controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 1.3rem;
+}
+
+#music-toggle {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #F0DDEB;
+    color: #493449;
+
+    font-size: 1.1rem;
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+#music-toggle:hover {
+    background: #FFFFFF;
+    transform: scale(1.08);
+}
+
+#music-toggle:active {
+    transform: scale(0.94);
+}
+
+/* Footer */
+
+.music-player__footer {
+    margin: 1.2rem 0 0;
+
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-style: italic;
+
+    color: #D8BDD3;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .music-player {
+        width: 100%;
+        padding: 1.25rem;
+    }
+
+    .music-player__title {
+        font-size: 1.45rem;
+    }
+}
+
